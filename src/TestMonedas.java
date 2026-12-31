@@ -7,7 +7,7 @@ import static org.junit.Assert.assertFalse;
 public class TestMonedas {
     @Test
     public void testCrearMonedas() {
-        assertEquals(new Dolar(5), new Dolar(5));
+        assertEquals(Moneda.dolar(5), Moneda.dolar(5));
     }
 
     @Test
@@ -19,18 +19,24 @@ public class TestMonedas {
 
     @Test
     public void testIgualdad() {
-        assertTrue(new Dolar(5).equals(new Dolar(5)));
-        assertFalse(new Dolar(5).equals(new Dolar(6)));
-        assertTrue(new Euro(5).equals(new Euro(5)));
-        assertFalse(new Euro(5).equals(new Euro(6)));
-        assertFalse(new Euro(5). equals(new Dolar(5)));
+        assertTrue(Moneda.dolar(5).equals(Moneda.dolar(5)));
+        assertFalse(Moneda.dolar(5).equals(Moneda.dolar(6)));
+        assertTrue(Moneda.euro(5).equals(Moneda.euro(5)));
+        assertFalse(Moneda.euro(5).equals(Moneda.euro(6)));
+        assertFalse(Moneda.euro(5). equals(Moneda.dolar(5)));
     }
 
     @Test
     public void testMultiplicacionEuro() {
-        Euro cinco = new Euro(5);
-        assertEquals(new Euro(10), cinco.multiplicadoPor(2));
-        assertEquals(new Euro(15), cinco.multiplicadoPor(3));
+        Moneda cinco = Moneda.euro(5);
+        assertEquals(Moneda.euro(10), cinco.multiplicadoPor(2));
+        assertEquals(Moneda.euro(15), cinco.multiplicadoPor(3));
+    }
+
+    @Test public void testDenominacionMoneda() {
+        assertEquals("EUR", Moneda.euro(1).denominacion());
+        assertEquals("USD", Moneda.dolar(1).denominacion());
+
     }
 
 }

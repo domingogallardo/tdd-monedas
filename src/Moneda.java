@@ -1,15 +1,35 @@
-abstract public class Moneda {
+public class Moneda {
     protected int cantidad;
+    protected String denominacion;
 
-    static public Dolar dolar(int cantidad) {
-        return new Dolar(cantidad);
+    protected Moneda(int cantidad, String denominacion) {
+        this.cantidad = cantidad;
+        this.denominacion = denominacion;
     }
 
-    abstract Moneda multiplicadoPor(int multiplicador);
+    static public Moneda dolar(int cantidad) {
+        return new Moneda(cantidad, "USD");
+    }
+
+    static public Moneda euro(int cantidad) {
+        return new Moneda(cantidad, "EUR");
+    }
+
+    static public Moneda pound(int cantidad) {
+        return new Moneda(cantidad, "PND");
+    }
+
+    public Moneda multiplicadoPor(int factor) {
+        return new Moneda(cantidad * factor, denominacion);
+    }
+
+    public String denominacion() {
+        return denominacion;
+    }
 
     public boolean equals(Object object) {
         Moneda moneda = (Moneda) object;
         return this.cantidad == moneda.cantidad &&
-                this.getClass() == moneda.getClass();
+                this.denominacion == moneda.denominacion;
     }
 }
